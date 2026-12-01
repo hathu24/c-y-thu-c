@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện Cây Dược liệu &amp; Công dụng Chữa bệnh (1 – 35)</title>
+  <style>
+    :root {
+      --primary: #1b6b42;
+      --primary-dark: #124c2e;
+      --primary-soft: #eaf5ef;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --bg: #f6f9f7;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e2e8e4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #145333 0%, #237a4b 100%);
+      color: #fff;
+      padding: 28px 20px 32px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+      max-width: 660px;
+    }
+
+    .upload-panel {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-action {
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-action:hover { background: #f0fdf4; }
+
+    .btn-export {
+      background: #fde68a;
+      color: #78350f;
+    }
+
+    .btn-export:hover { background: #fcd34d; }
+
+    .toolbar {
+      max-width: 1200px;
+      margin: -18px auto 22px;
+      padding: 0 16px;
+    }
+
+    .toolbar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 66, 0.12);
+    }
+
+    .select-box {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .main {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-img-box {
+      position: relative;
+      height: 210px;
+      background: #eef4f0;
+      overflow: hidden;
+    }
+
+    .card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(18, 76, 46, 0.9);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-warn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #fcd34d;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0 0 2px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .card-sci {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-use {
+      font-size: 0.9rem;
+      color: #374151;
+      margin: 0 0 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .card:hover .card-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+      background: #eef4f0;
+    }
+
+    .modal-content {
+      padding: 22px 24px 26px;
+    }
+
+    .modal-content h2 {
+      margin: 0 0 4px;
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    .info-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .info-table td:first-child {
+      width: 150px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .caution-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #78350f;
+      margin-top: 12px;
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <h1>🌿 Thư viện Cây Dược liệu &amp; Công dụng Chữa bệnh</h1>
+        <p>Danh sách đánh số từ <strong>1 đến 35</strong> (chuyển đổi từ mục 36–70) kèm hình ảnh thực tế, tên khoa học, bộ phận dùng và công dụng chủ trị.</p>
+      </div>
+      <div class="upload-panel">
+        <label class="btn-action" title="Tùy chọn thay ảnh bằng tệp trên máy của bạn">
+          📂 Thay bằng ảnh từ máy
+          <input type="file" id="fileInput" multiple accept="image/*" hidden />
+        </label>
+        <button type="button" class="btn-action btn-export" id="exportBtn" title="Xuất file HTML kèm ảnh đã nạp từ máy">
+          💾 Xuất HTML ngoại tuyến
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="toolbar-card">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input"
+             placeholder="🔍 Tìm tên cây, tên khoa học hoặc triệu chứng (vd: ho, dạ dày, sỏi thận, mụn nhọt)..." />
+      <select id="rangeSelect" class="select-box">
+        <option value="35">Phạm vi: Tất cả 35 cây (1 – 35)</option>
+        <option value="30">Phạm vi: Chỉ 30 cây (1 – 30)</option>
+      </select>
+      <select id="sortSelect" class="select-box">
+        <option value="id-asc">Sắp xếp: 1 → 35</option>
+        <option value="id-desc">Sắp xếp: 35 → 1</option>
+        <option value="name-asc">Sắp xếp: Tên A → Z</option>
+      </select>
+    </div>
+
+    <div class="filter-pills" id="categoryPills">
+      <button class="pill active" data-cat="Tất cả">Tất cả</button>
+      <button class="pill" data-cat="Thanh nhiệt - Giải độc">Thanh nhiệt &amp; Giải độc</button>
+      <button class="pill" data-cat="Hô hấp">Hô hấp &amp; Trị ho</button>
+      <button class="pill" data-cat="Tiêu hóa">Tiêu hóa &amp; Dạ dày</button>
+      <button class="pill" data-cat="Tiết niệu">Lợi tiểu &amp; Sỏi</button>
+      <button class="pill" data-cat="Xương khớp">Xương khớp &amp; Phong thấp</button>
+      <button class="pill" data-cat="Phụ khoa">Phụ khoa &amp; Điều kinh</button>
+      <button class="pill" data-cat="Ngoài da">Ngoài da &amp; Mụn nhọt</button>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="status-bar">
+    <span id="countText">Đang hiển thị 35 cây thuốc</span>
+    <span id="imgStatus">Hình ảnh: đã nhúng sẵn ảnh thực tế cho cả 35 cây thuốc</span>
+  </div>
+  <div class="grid" id="plantGrid"></div>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+    <img id="modalImg" class="modal-img" src="" alt="" referrerpolicy="no-referrer" />
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <div id="modalSci" class="card-sci"></div>
+      <table class="info-table">
+        <tr><td>Tên gọi khác</td><td id="modalOther"></td></tr>
+        <tr><td>Họ thực vật</td><td id="modalFamily"></td></tr>
+        <tr><td>Bộ phận dùng</td><td id="modalPart"></td></tr>
+        <tr><td>Nhóm công năng</td><td id="modalCats"></td></tr>
+        <tr><td>Công dụng / Chủ trị</td><td id="modalUse"></td></tr>
+      </table>
+      <div id="modalCaution" class="caution-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Lưu ý y khoa:</strong> Thông tin chỉ mang tính chất tham khảo và tra cứu học tập.
+  Vui lòng hỏi ý kiến bác sĩ hoặc thầy thuốc y học cổ truyền trước khi sử dụng (đặc biệt các cây có cảnh báo độc tính).
+</footer>
+
+<script id="embedded-data">window.EMBEDDED_IMAGES = {};</script>
+
+<script>
+const herbs = [
+  {
+    id: 1, name: "Ké đầu ngựa", other: "Phắt ma, Thương nhĩ, Mác nháng (Tày)",
+    sci: "Xanthium strumarium L.", family: "Asteraceae (Cúc)", part: "Quả, cả cây",
+    cats: ["Thanh nhiệt - Giải độc", "Ngoài da", "Xương khớp"],
+    use: "Tiêu độc, chữa mụn nhọt, chống lở loét, an thần, hạ huyết áp, đau khớp, bướu cổ (quả hoặc cả cây sắc uống).",
+    img: "https://upload.wikimedia.org/wikipedia/commons/6/67/Xanthium_strumarium_-_Common_Cocklebur_fruits_at_Iritty_%281%29.jpg"
+  },
+  {
+    id: 2, name: "Khổ sâm cho lá", other: "Khổ sâm Bắc Bộ",
+    sci: "Croton tonkinensis Gagnep.", family: "Euphorbiaceae (Thầu dầu)", part: "Lá",
+    cats: ["Tiêu hóa", "Ngoài da"],
+    use: "Trị ung nhọt, kiết lỵ, viêm loét dạ dày - hành tá tràng, chốc đầu.",
+    img: "https://tracuuduoclieu.vn/wp-content/uploads/2018/05/1859.jpg"
+  },
+  {
+    id: 3, name: "Kim ngân", other: "Kim ngân hoa, Nhẫn đông, Chừa giang khằm (Thái), Bjooc khuyền (Tày)",
+    sci: "Lonicera japonica Thunb.", family: "Caprifoliaceae (Cơm cháy)", part: "Hoa, cành lá (cả cây)",
+    cats: ["Thanh nhiệt - Giải độc", "Ngoài da", "Hô hấp", "Xương khớp"],
+    use: "Chữa nhọt độc, mẩn ngứa, rôm sảy, ban sởi, mày đay, lỵ, ho do phế nhiệt, viêm mũi dị ứng, thấp khớp.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Japanese_Honeysuckle_%28Lonicera_japonica%29.jpg"
+  },
+  {
+    id: 4, name: "Kim tiền thảo", other: "Rau má lông, Liên tiền thảo, Rau má thìa",
+    sci: "Desmodium styracifolium (Osb.) Merr.", family: "Fabaceae (Đậu)", part: "Cả cây",
+    cats: ["Tiết niệu", "Xương khớp", "Phụ khoa"],
+    use: "Chữa sỏi niệu đạo, sỏi mật, hoàng đản (vàng da), phong thấp, cảm cúm, ho, kinh nguyệt không đều, viêm tuyến mang tai, mụn nhọt.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/7/7d/%E5%BB%A3%E9%87%91%E9%8C%A2%E8%8D%89_Desmodium_styracifolium_-%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung%2C_Hong_Kong-_%289200911178%29.jpg"
+  },
+  {
+    id: 5, name: "Kinh giới", other: "Khương giới, Giả tô, Nhả nát hom (Thái), Phjắc hom khao (Tày)",
+    sci: "Elsholtzia ciliata (Thunb.) Hyland.", family: "Lamiaceae (Hoa môi)", part: "Cành, lá, cụm hoa",
+    cats: ["Hô hấp", "Tiêu hóa", "Xương khớp"],
+    use: "Chữa cảm cúm, nôn ra máu, băng huyết, viêm dạ dày, viêm ruột cấp tính, bại liệt, phong thấp.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Elsholtzia_ciliata_-_Crested_Late-Summer_Mint_at_Ha_Valley_during_LGFC_-_Bhutan_2019_%285%29.jpg"
+  },
+  {
+    id: 6, name: "Lá lốt", other: "Tất bát, Phắc pạt, Bẩu bát",
+    sci: "Piper lolot DC.", family: "Piperaceae (Hồ tiêu)", part: "Cả cây, lá",
+    cats: ["Xương khớp", "Tiêu hóa"],
+    use: "Chữa đau xương khớp, đau bụng, ỉa chảy, nôn mửa, đau răng, đau đầu, chảy nước mũi hôi.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Starr_060810-8503_Piper_lolot.jpg"
+  },
+  {
+    id: 7, name: "Mã đề", other: "Xa tiền, Xu ma, Nhã én dứt (Thái), Su mà (Tày)",
+    sci: "Plantago major L.", family: "Plantaginaceae (Mã đề)", part: "Cả cây, hạt",
+    cats: ["Tiết niệu", "Hô hấp", "Tiêu hóa", "Ngoài da"],
+    use: "Lợi tiểu, chữa ho, ho có đờm, ỉa chảy (hạt/cây sắc uống); nấu cao bôi chữa bỏng.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/1/19/Plantago_major_plant2_%2814756320397%29.jpg"
+  },
+  {
+    id: 8, name: "Mạch môn", other: "Lan tiên, Tóc tiên, Duyên giới thảo, Xà thảo, Mạch môn đông",
+    sci: "Ophiopogon japonicus (L.f.) Ker-Gawl.", family: "Convallariaceae", part: "Rễ củ",
+    cats: ["Hô hấp", "Tiêu hóa"],
+    use: "Chữa viêm phế quản, sốt nóng, thiếu sữa, ho, tiêu đờm, táo bón.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ophiopogon_japonicus_%28fruits_s2%29.jpg"
+  },
+  {
+    id: 9, name: "Mần tưới", other: "Trạch lan, Lan thảo, Co phất phứ (Thái)",
+    sci: "Eupatorium fortunei Turcz", family: "Asteraceae (Cúc)", part: "Cả cây",
+    cats: ["Phụ khoa", "Tiêu hóa", "Thanh nhiệt - Giải độc", "Ngoài da"],
+    use: "Chữa khó tiêu, điều kinh, đau bụng sau đẻ do ứ huyết, phù thũng, chấn thương, mụn nhọt, lở ngứa ngoài da, giải nhiệt.",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/C%C3%A2y_M%E1%BA%A7n_t%C6%B0%E1%BB%9Bi_%28Eupatorium_fortunei%29_2.JPG/250px-C%C3%A2y_M%E1%BA%A7n_t%C6%B0%E1%BB%9Bi_%28Eupatorium_fortunei%29_2.JPG"
+  },
+  {
+    id: 10, name: "Mỏ quạ", other: "Hoàng lồ, Cây bướm, Sọng vàng, Gai vàng lồ, Gai mang, Móc câu",
+    sci: "Cudrania cochinchinensis L.", family: "Moraceae (Dâu tằm)", part: "Rễ, lá, gỗ",
+    cats: ["Xương khớp", "Ngoài da", "Phụ khoa"],
+    use: "Rễ chữa phù thũng, giảm đau nhức, ho ra máu, bế kinh, hoàng đản, ung sang thũng độc. Lá trị vết thương, mụn nhọt. Gỗ chữa sốt, ỉa chảy.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/4/47/Cockspur_Thorn_thorns_and_leaves_%2815818047767%29.jpg"
+  },
+  {
+    id: 11, name: "Mơ tam thể", other: "Mơ lông, Ngưu bì đống, Khau tất ma (Tày), Co tốt ma (Thái)",
+    sci: "Paederia foetida L.", family: "Rubiaceae (Cà phê)", part: "Lá",
+    cats: ["Tiêu hóa", "Xương khớp", "Tiết niệu"],
+    use: "Chữa kiết lỵ, sôi bụng, viêm ruột, viêm dạ dày, tê thấp, sỏi thận; lá giã bó gãy xương.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Starr_031118-0074_Paederia_foetida.jpg"
+  },
+  {
+    id: 12, name: "Náng", other: "Náng hoa trắng, Chuối nước, Tỏi voi, Văn châu lan",
+    sci: "Crinum asiaticum L.", family: "Amaryllidaceae (Thủy tiên)", part: "Lá, thân hành",
+    cats: ["Xương khớp", "Ngoài da"],
+    use: "Lá nướng đắp chữa bong gân, sai khớp, sưng tấy do ngã. Thân hành giã đắp chữa mụn nhọt, rắn cắn; giã uống gây nôn.",
+    caution: "Cây có độc tính, cần hết sức thận trọng khi dùng đường uống.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Crinum_asiaticum%2C_%22Spider_Lily%22.jpg"
+  },
+  {
+    id: 13, name: "Ngải cứu", other: "Cây thuốc cứu, Ngải diệp, Quả sú (Hmông), Nhả ngải (Tày)",
+    sci: "Artemisia vulgaris L.", family: "Asteraceae (Cúc)", part: "Lá, ngọn non",
+    cats: ["Phụ khoa", "Tiêu hóa", "Hô hấp"],
+    use: "Điều kinh, chữa đầy bụng, tiêu chảy (tả), ho (sắc hoặc nấu cao uống).",
+    img: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Artemisia_vulgaris_%28armoise%29.JPG"
+  },
+  {
+    id: 14, name: "Nghệ", other: "Nghệ nhà, Khương hoàng, Uất kim, Co khản mỉn (Thái)",
+    sci: "Curcuma longa L.", family: "Zingiberaceae (Gừng)", part: "Thân rễ (củ)",
+    cats: ["Tiêu hóa", "Ngoài da"],
+    use: "Chữa vàng da, thông huyết, đau dạ dày (tán bột trộn mật ong hoặc sắc uống), táo bón. Nghệ tươi giã lấy nước bôi giúp chóng lên da non, mờ sẹo, chữa bỏng.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/6/66/Turmeric_%28Curcuma_longa%29.jpg"
+  },
+  {
+    id: 15, name: "Ngũ gia bì chân chim", other: "Chân chim, Đáng",
+    sci: "Schefflera heptaphylla (L.) Frodin", family: "Araliaceae (Nhân sâm)", part: "Vỏ thân, vỏ rễ",
+    cats: ["Xương khớp"],
+    use: "Khu phong, trừ thấp, mạnh gân cốt; chữa đau lưng, đau nhức xương khớp do hàn thấp.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Schefflera_heptaphylla_hukanoki01.jpg"
+  },
+  {
+    id: 16, name: "Nhân trần", other: "Chè cát, Tuyến hương, Hoắc hương núi",
+    sci: "Adenosma caeruleum R. Br.", family: "Scrophulariaceae (Hoa mõm chó)", part: "Cả cây",
+    cats: ["Thanh nhiệt - Giải độc", "Tiêu hóa", "Phụ khoa", "Xương khớp"],
+    use: "Chữa cảm sốt, vàng da, bệnh gan, giúp dễ tiêu, điều kinh, tiểu tiện đục, bại liệt, thấp khớp ở trẻ em, mề đay.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/9/93/%E6%AF%9B%E9%BA%9D%E9%A6%99_Adenosma_glutinosum_-%E9%A6%99%E6%B8%AF%E9%BE%8D%E8%99%8E%E5%B1%B1_Lung_Fu_Shan%2C_Hong_Kong-_%289198153077%29.jpg"
+  },
+  {
+    id: 17, name: "Nhót", other: "Bất xá, Hồ đối tử, Lót (Tày)",
+    sci: "Elaeagnus latifolia L.", family: "Elaeagnaceae (Nhót)", part: "Lá, quả, rễ",
+    cats: ["Hô hấp", "Tiêu hóa"],
+    use: "Trợ tim, chữa ho, hen, viêm khí quản, đau dạ dày, viêm gan mạn tính, ỉa chảy, viêm xương tủy, nấm ngoài da, đòn ngã bầm giập.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Elaeagnus_latifolia_L._%2850854831128%29.jpg"
+  },
+  {
+    id: 18, name: "Ổi", other: "Cây ổi, Là ủi, Phan thạch lựu",
+    sci: "Psidium guajava L.", family: "Myrtaceae (Sim)", part: "Lá, búp non, quả",
+    cats: ["Tiêu hóa"],
+    use: "Quả giúp nhuận tràng; lá và búp non chữa đau bụng đi ngoài, tiêu chảy.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/3/32/Psidium_guajava_%28fruit%29.jpg"
+  },
+  {
+    id: 19, name: "Phèn đen", other: "Tạo phàn diệp, Chè nộc, Chè con chim, Co ranh (Thái)",
+    sci: "Phyllanthus reticulatus Poir.", family: "Euphorbiaceae (Thầu dầu)", part: "Rễ, lá",
+    cats: ["Xương khớp", "Thanh nhiệt - Giải độc"],
+    use: "Chữa đau nhức trong xương, tụ huyết, sởi, sốt; hỗ trợ trị rắn cắn.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Phyllanthus_reticulatus_%283795551134%29.jpg"
+  },
+  {
+    id: 20, name: "Quýt", other: "Quất thực, Trần bì (vỏ), Mạy cam chĩa (Tày)",
+    sci: "Citrus reticulata Blanco", family: "Rutaceae (Cam)", part: "Vỏ quả khô",
+    cats: ["Tiêu hóa", "Hô hấp"],
+    use: "Chữa khó tiêu, kém ăn, ho, trĩ, sa đì, sốt rét.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/4/49/Mandarin_Oranges_%28Citrus_Reticulata%29.jpg"
+  },
+  {
+    id: 21, name: "Rau má", other: "Tích tuyết thảo",
+    sci: "Centella asiatica (L.) Urb.", family: "Apiaceae (Hoa tán)", part: "Cả cây",
+    cats: ["Thanh nhiệt - Giải độc", "Tiết niệu", "Hô hấp", "Phụ khoa"],
+    use: "Lợi tiểu, chữa kiết lỵ, cảm mạo phong nhiệt, thủy đậu, sởi, viêm họng, sưng amidan, viêm đường tiết niệu, đái buốt, đái dắt, chảy máu cam, khí hư bạch đới.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/fb/Centella_asiatica_-_Flickr_-_Kevin_Thiele_%281%29.jpg"
+  },
+  {
+    id: 22, name: "Râu mèo", other: "Bông bạc",
+    sci: "Orthosiphon spiralis (Lour.) Merr.", family: "Lamiaceae (Bạc hà)", part: "Cả cây",
+    cats: ["Tiết niệu", "Xương khớp"],
+    use: "Lợi tiểu, thông gan mật, chữa sỏi đường tiết niệu, thấp khớp.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/5/54/Orthosiphon_aristatus_%28Flowers%29.JPG"
+  },
+  {
+    id: 23, name: "Rau sam", other: "Mã xỉ hiện, Phiắc bỉa, Slổm ca (Tày)",
+    sci: "Portulaca oleracea L.", family: "Portulacaceae (Rau sam)", part: "Cả cây, lá",
+    cats: ["Tiêu hóa", "Tiết niệu", "Ngoài da", "Phụ khoa"],
+    use: "Chữa lỵ trực trùng, viêm dạ dày ruột cấp, viêm bàng quang, trĩ xuất huyết, đái ra máu, giun kim, sỏi niệu, bạch đới. Lá giã đắp trị mụn nhọt.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/c/cd/Purslane_%28Portulaca_oleracea%29.jpg"
+  },
+  {
+    id: 24, name: "Sả", other: "Cỏ sả, Sả chanh, Hương mao",
+    sci: "Cymbopogon citratus (DC.) Stapf.", family: "Poaceae (Lúa)", part: "Cả cây, lá, tinh dầu",
+    cats: ["Tiêu hóa", "Xương khớp", "Phụ khoa", "Hô hấp"],
+    use: "Trị đau đầu, đau bụng, tiêu chảy, giải cảm, hạ sốt, thấp khớp; xoa bóp vết bầm, cầm máu, chữa kinh nguyệt không đều, phù sau sinh.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Cymbopogon_citratus_%28DC.%29_Stapf_%2851324908095%29.jpg"
+  },
+  {
+    id: 25, name: "Sài đất", other: "Húng trám, Ngổ núi",
+    sci: "Wedelia chinensis (Osbeck) Merr.", family: "Asteraceae (Cúc)", part: "Phần trên mặt đất",
+    cats: ["Thanh nhiệt - Giải độc", "Ngoài da"],
+    use: "Chữa viêm tấy ngoài da, sưng khớp nhiễm trùng, sưng vú, viêm răng, lở loét, mụn nhọt, chốc đầu, đau mắt.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/5/53/C%C3%A2y_s%C3%A0i_%C4%91%E1%BA%A5t_%28Wedelia_calendulacea%29.JPG"
+  },
+  {
+    id: 26, name: "Sắn dây", other: "Cát căn, Cam cát căn, Phấn cát, Củ sắn dây",
+    sci: "Pueraria montana (Lour.) Merr.", family: "Fabaceae (Đậu)", part: "Củ (rễ), hoa",
+    cats: ["Thanh nhiệt - Giải độc", "Tiêu hóa"],
+    use: "Giải cơ, thoái nhiệt, sinh tân chỉ khát. Dùng chữa sốt khát nước, nhức đầu, tiêu chảy, lỵ ra máu. Hoa sắn dây giúp giải độc.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Fabaceae_-_Pueraria_montana_var._lobata.JPG"
+  },
+  {
+    id: 27, name: "Sim", other: "Sim rừng lớn, Sim rú",
+    sci: "Rhodomyrtus tomentosa (Ait.) Hassk.", family: "Myrtaceae (Sim)", part: "Búp non, lá, quả, rễ",
+    cats: ["Tiêu hóa"],
+    use: "Chỉ huyết, lợi thấp, chỉ tả, giải độc; chữa đau bụng, tiêu chảy, lỵ trực khuẩn.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Rhodomyrtus_tomentosa_%28Aiton%29_Hassk._%2814534899172%29.jpg"
+  },
+  {
+    id: 28, name: "Thiên môn đông", other: "Thiên môn, Dây tóc tiên, Co sin sương (Thái)",
+    sci: "Asparagus cochinchinensis (Lour.) Merr.", family: "Asparagaceae (Thiên môn)", part: "Rễ củ, lá",
+    cats: ["Hô hấp", "Tiêu hóa"],
+    use: "Rễ sắc uống trị ho, tiêu đờm, táo bón. Lá sắc uống hỗ trợ hạ huyết áp.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Chinese_Asparagus_%28Asparagus_cochinchinensis%29_%283576919877%29.jpg"
+  },
+  {
+    id: 29, name: "Tía tô", other: "Tô ngạch, Tử tô",
+    sci: "Perilla frutescens (L.) Britton", family: "Lamiaceae (Bạc hà)", part: "Lá, cành, hạt",
+    cats: ["Hô hấp", "Tiêu hóa", "Phụ khoa"],
+    use: "Phát tán phong hàn, lý khí khoan hung, giải uất, hóa đờm, an thai, giải độc cua cá. Cành tía tô có tác dụng lý khí, an thai.",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Perilla_frutescens_frutescens_732814283.jpg/960px-Perilla_frutescens_frutescens_732814283.jpg"
+  },
+  {
+    id: 30, name: "Trắc bách diệp", other: "Trắc bá, Bá tử, Co tổng péc (Thái)",
+    sci: "Platycladus orientalis (L.) Franco", family: "Cupressaceae (Hoàng đàn)", part: "Lá, hạt",
+    cats: ["Hô hấp", "Xương khớp"],
+    use: "Lá chữa ho, cầm máu; ngậm chữa đau nhức răng. Hạt sắc uống chữa lòi dom (trĩ), tê thấp.",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Platycladus_orientalis_Simatai.jpg/1280px-Platycladus_orientalis_Simatai.jpg"
+  },
+  {
+    id: 31, name: "Trinh nữ hoàng cung", other: "Hoàng cung trinh nữ, Náng lá rộng, Tỏi lơi lá rộng",
+    sci: "Crinum latifolium L.", family: "Amaryllidaceae (Loa kèn đỏ)", part: "Lá",
+    cats: ["Phụ khoa", "Thanh nhiệt - Giải độc"],
+    use: "Hỗ trợ điều trị u xơ/ung thư tuyến tiền liệt, dạ dày, tử cung.",
+    caution: "Trong lá chứa lycorin là alcaloid có độc, khi dùng phải cẩn thận và đúng liều lượng.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Crinum_latifolium_L._%287385221636%29.jpg"
+  },
+  {
+    id: 32, name: "Xạ can", other: "Rẻ quạt, Lưỡi đồng",
+    sci: "Belamcanda chinensis (L.) DC.", family: "Iridaceae (La đơn)", part: "Thân rễ",
+    cats: ["Hô hấp", "Thanh nhiệt - Giải độc", "Phụ khoa"],
+    use: "Chữa viêm họng, ho, sưng amidan, sưng vú, tắc tia sữa, đại tiện không thông, đau bụng kinh.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Iris_domestica_%28flower%29.JPG"
+  },
+  {
+    id: 33, name: "Xích đồng nam", other: "Xích đồng",
+    sci: "Clerodendrum japonicum (Thunb.) Sweet", family: "Lamiaceae (Bạc hà)", part: "Rễ, lá",
+    cats: ["Phụ khoa", "Xương khớp", "Ngoài da"],
+    use: "Hành khí, hoạt huyết, tiêu viêm, chỉ thống. Chữa khí hư, viêm cổ tử cung, kinh nguyệt không đều, vàng da, mụn lở, đau nhức xương khớp, đau lưng.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Clerodendrum_japonicum_1.jpg"
+  },
+  {
+    id: 34, name: "Xuyên tâm liên", other: "Công cộng, Khổ diệp, Hùng bút, Khổ đởm thảo, Nhất kiến kỷ",
+    sci: "Andrographis paniculata (Burm.f.) Wall. ex Nees.", family: "Acanthaceae (Ô rô)", part: "Toàn cây trên mặt đất",
+    cats: ["Thanh nhiệt - Giải độc", "Hô hấp", "Tiêu hóa", "Tiết niệu", "Phụ khoa"],
+    use: "Chữa sốt, cảm cúm, ho, viêm họng, viêm phổi, sưng amidan, viêm đường tiết niệu, viêm âm đạo, viêm loét cổ tử cung, khí hư, ỉa chảy, lỵ, huyết áp cao.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/e/e6/Andrographis_paniculata_%28Acanthaceae%29_%2850097956741%29.jpg"
+  },
+  {
+    id: 35, name: "Ý dĩ", other: "Bo bo, Hạt cườm, Co pắt, Mác vất (Tày)",
+    sci: "Coix lachryma-jobi L.", family: "Poaceae (Hòa thảo)", part: "Hạt",
+    cats: ["Tiêu hóa", "Xương khớp", "Phụ khoa"],
+    use: "Bồi bổ cơ thể, chữa phù thũng, viêm ruột, ỉa chảy, bạch đới, phong thấp, loét dạ dày, loét cổ tử cung.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Starr_060422-7913_Coix_lachryma-jobi.jpg"
+  }
+];
+
+const uploadedImgMap = Object.assign({}, window.EMBEDDED_IMAGES || {});
+let activeCat = "Tất cả";
+
+function getSvgFallback(id, name) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360">
+    <rect width="520" height="360" fill="#eaf5ef"/>
+    <circle cx="260" cy="145" r="56" fill="#cce8d8"/>
+    <path d="M260 100 C290 125 290 168 260 190 C230 168 230 125 260 100 Z" fill="#1b6b42"/>
+    <text x="260" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#124c2e">${id}. ${name}</text>
+    <text x="260" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">Không tải được ảnh trực tuyến (kiểm tra mạng)</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function getImgSrc(herb) {
+  return uploadedImgMap[herb.id] || herb.img;
+}
+
+function handleImgError(imgEl, id) {
+  const herb = herbs.find(h => h.id === id);
+  imgEl.onerror = null;
+  imgEl.src = getSvgFallback(id, herb ? herb.name : "");
+}
+
+function renderGrid() {
+  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+  const maxRange = Number(document.getElementById("rangeSelect").value);
+  const sortMode = document.getElementById("sortSelect").value;
+
+  let list = herbs.filter(h => {
+    const inRange = h.id <= maxRange;
+    const matchCat = activeCat === "Tất cả" || h.cats.includes(activeCat);
+    const matchKw = !kw ||
+      h.name.toLowerCase().includes(kw) ||
+      h.other.toLowerCase().includes(kw) ||
+      h.sci.toLowerCase().includes(kw) ||
+      h.family.toLowerCase().includes(kw) ||
+      h.use.toLowerCase().includes(kw);
+    return inRange && matchCat && matchKw;
+  });
+
+  if (sortMode === "id-asc") list.sort((a, b) => a.id - b.id);
+  else if (sortMode === "id-desc") list.sort((a, b) => b.id - a.id);
+  else if (sortMode === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+
+  document.getElementById("countText").textContent = `Đang hiển thị ${list.length} / ${maxRange} cây thuốc`;
+
+  const grid = document.getElementById("plantGrid");
+  grid.innerHTML = list.map(h => `
+    <article class="card" onclick="openModal(${h.id})">
+      <div class="card-img-box">
+        <img src="${getImgSrc(h)}" alt="${h.id}. ${h.name}" loading="lazy" referrerpolicy="no-referrer"
+             onerror="handleImgError(this, ${h.id})" />
+        <span class="badge-num">#${h.id}</span>
+        ${h.caution ? '<span class="badge-warn">Lưu ý độc tính</span>' : ''}
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">${h.name}</h3>
+        <div class="card-sci">${h.sci}</div>
+        <div class="card-tags">
+          ${h.cats.slice(0, 2).map(c => `<span class="tag">${c}</span>`).join("")}
+        </div>
+        <p class="card-use">${h.use}</p>
+        <button class="card-btn" type="button">Xem công dụng chi tiết</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openModal(id) {
+  const h = herbs.find(item => item.id === id);
+  if (!h) return;
+  const modalImg = document.getElementById("modalImg");
+  modalImg.onerror = () => handleImgError(modalImg, h.id);
+  modalImg.src = getImgSrc(h);
+  modalImg.alt = `${h.id}. ${h.name}`;
+
+  document.getElementById("modalTitle").textContent = `${h.id}. ${h.name}`;
+  document.getElementById("modalSci").textContent = h.sci;
+  document.getElementById("modalOther").textContent = h.other;
+  document.getElementById("modalFamily").textContent = h.family;
+  document.getElementById("modalPart").textContent = h.part;
+  document.getElementById("modalCats").textContent = h.cats.join(", ");
+  document.getElementById("modalUse").textContent = h.use;
+
+  const cautionBox = document.getElementById("modalCaution");
+  if (h.caution) {
+    cautionBox.style.display = "block";
+    cautionBox.textContent = "⚠️ Cảnh báo: " + h.caution;
+  } else {
+    cautionBox.style.display = "none";
+  }
+
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+document.getElementById("modalClose").addEventListener("click", () => {
+  document.getElementById("modalBackdrop").classList.remove("open");
+});
+
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") {
+    e.target.classList.remove("open");
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input", renderGrid);
+document.getElementById("rangeSelect").addEventListener("change", renderGrid);
+document.getElementById("sortSelect").addEventListener("change", renderGrid);
+
+document.querySelectorAll("#categoryPills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#categoryPills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.getAttribute("data-cat");
+    renderGrid();
+  });
+});
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById("fileInput").addEventListener("change", async e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+
+  let matchedByNum = 0;
+  const oldMatches = files.filter(f => /\b(3[6-9]|[4-6]\d|70)\b/.test(f.name));
+  const newMatches = files.filter(f => /^(?:[1-9]|[12]\d|3[0-5])\.(?:jpg|jpeg|png|webp|gif)$/i.test(f.name));
+
+  if (oldMatches.length >= files.length / 2) {
+    for (const file of files) {
+      const m = file.name.match(/\b(3[6-9]|[4-6]\d|70)\b/);
+      if (m) {
+        uploadedImgMap[Number(m[1]) - 35] = await readFileAsDataUrl(file);
+        matchedByNum++;
+      }
+    }
+  } else if (newMatches.length >= files.length / 2) {
+    for (const file of files) {
+      const m = file.name.match(/^([1-9]|[12]\d|3[0-5])\./);
+      if (m) {
+        uploadedImgMap[Number(m[1])] = await readFileAsDataUrl(file);
+        matchedByNum++;
+      }
+    }
+  }
+
+  if (matchedByNum === 0) {
+    const sortedFiles = [...files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const orderedIds = herbs.map(h => h.id).sort((a, b) => b - a); // mặc định khớp thứ tự 35 -> 1
+    for (let i = 0; i < sortedFiles.length && i < orderedIds.length; i++) {
+      uploadedImgMap[orderedIds[i]] = await readFileAsDataUrl(sortedFiles[i]);
+    }
+  }
+
+  document.getElementById("imgStatus").textContent =
+    `Đã thay ${Object.keys(uploadedImgMap).length} ảnh từ máy của bạn`;
+  renderGrid();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#plantGrid").innerHTML = "";
+  clone.querySelector("#modalBackdrop").classList.remove("open");
+  clone.querySelector("#searchInput").setAttribute("value", "");
+  clone.querySelector("#embedded-data").textContent =
+    `window.EMBEDDED_IMAGES = ${JSON.stringify(uploadedImgMap)};`;
+
+  const htmlString = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "duoc-lieu-day-du-anh.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+renderGrid();
+</script>
+</body>
+</html>
